@@ -264,8 +264,10 @@ function letter(){
 const audio = new Audio(MUSIC), mb=document.getElementById("music");
 audio.loop=true;
 function startMusic(){ audio.play().then(()=>mb.hidden=false).catch(()=>{}); }
-mb.onclick=()=>audio.paused?audio.play():audio.pause();
-
+let stopped=false;
+mb.onclick=()=>{ stopped=!audio.paused; stopped?audio.pause():startMusic(); };
+document.addEventListener("click",e=>{ if(e.target!==mb && !stopped && audio.paused) startMusic(); });
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !stopped && !mb.hidden) startMusic(); });
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches) setInterval(()=>{
   if(document.hidden) return;
   const f=el("span","float",["❤️","⭐","💗","✨"][Math.random()*4|0]);
