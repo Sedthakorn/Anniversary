@@ -147,7 +147,7 @@ const PHOTOS = [
   {src:"อ้วน.jpg", text:"เนย กับ มีโอ้"}
 ];
 const CHAT = [
-  {them:["เบบี๋ อยู่ไหมมม","อ้วนมีเรื่องอยากบอกเนย"], me:["เรื่องอะไรอะ","บอกมาเลย","ทำไมทำเสียงจริงจัง"]},
+  {them:["เบบี๋ อยู่ไหมมม","เค้ามีเรื่องอยากบอกเธอ"], me:["เรื่องอะไรอะ","บอกมาเลย","ทำไมทำเสียงจริงจัง"]},
   {them:["วันนี้ครบรอบ 1 เดือนของเราแล้วน้า","เค้าดีใจมากกกเลย"], me:["จำได้เหมือนกัน","เร็วจังเลย","เขินอะ"]},
   {them:["เค้าเลยทำอะไรให้เธอด้วยแหละ","ไปดูกันนะเบบี๋"], me:["ไปดูกันเลย","อยากเห็นแล้ว","ทำอะไรให้อะ"]}
 ];
@@ -189,7 +189,7 @@ const pol = (p,cap=true) => `<div class="pol"><span class="tape"></span><div cla
 function envelope(){
   scene(`${stk(heart("#d9546d",54),"left:4px;top:8%")}${stk(star(40),"right:10px;top:16%",1)}${stk(flower("#e2557f",56),"left:6px;bottom:4%",2)}${stk(animal(bunny,70),"right:2px;bottom:3%",.5)}<div class="ribbon">1 month anniversary</div><h1 class="big">ถึงเนยของอ้วน</h1><p class="sub">08 . 11 . 69 — 08 . 12 . 69</p>
   <button class="env" aria-label="เปิดซองจดหมาย"><span class="back"></span><span class="note">มีอะไรจะบอกแหละ 💌</span>${ENV}<span class="flap"></span><span class="seal">${SEAL}</span></button>
-  <p>แตะซองเลยเบบี</p>`);
+  <p>แตะซองเลยเบบี๋</p>`);
   $(".env").onclick = function(){ this.classList.add("open"); this.onclick=null; startMusic(); setTimeout(unlock,2200); };
 }
 function unlock(){
@@ -201,7 +201,7 @@ function unlock(){
   const i=$("#pin");
   i.oninput=()=>{ if(i.value.length<6) return;
     if(i.value===CODE){ i.disabled=true; burst(); setTimeout(chat,900); return; }
-    $("#tip").textContent="ยังไม่ใช่น้า ลองใหม่อีกทีเบบี"; i.classList.add("shake");
+    $("#tip").textContent="ยังไม่ใช่น้า ลองใหม่อีกทีเบบี๋"; i.classList.add("shake");
     setTimeout(()=>{i.classList.remove("shake"); i.value="";},400); };
 }
 function burst(){
@@ -250,7 +250,7 @@ function camera(){
 function letter(){
   scene(`${stk(heart("#d9546d",46),"left:-6px;top:250px")}${stk(flower("#e2557f",54),"right:-8px;top:420px",1)}${stk(star(36),"right:0;top:30px",2)}<div class="ribbon">เนย ♥ มีโอ</div><h1 class="big">Happy 1 Month</h1><div class="count"><div><b id="cd"></b><span>วัน</span></div><div><b id="ch"></b><span>ชั่วโมง</span></div><div><b id="cm"></b><span>นาที</span></div><div><b id="cs"></b><span>วินาที</span></div></div><p class="sub">ที่เรามีกันและกัน</p><div class="grid">${PHOTOS.slice(0,2).map(p=>pol(p,false)).join("")}</div>
   <div class="frame"><div class="letter"></div></div><div class="grid">${PHOTOS.slice(2,4).map(p=>pol(p,false)).join("")}</div>
-  <h2>รักเนยนะ — จากอ้วน (มีโอ)</h2><button class="btn">ดูอีกรอบ</button>`);
+  <h2>รักเนยนะ — จากเค้า (มีโอ้)</h2><button class="btn">ดูอีกรอบ</button>`);
   $(".btn").onclick=envelope;
   const box=$(".count"), tick=()=>{ const n=Math.max(0,Math.floor((Date.now()-SINCE)/1000));
     $("#cd").textContent=Math.floor(n/86400); $("#ch").textContent=Math.floor(n/3600)%24; $("#cm").textContent=Math.floor(n/60)%60; $("#cs").textContent=n%60; };
